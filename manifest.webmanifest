@@ -1,0 +1,12 @@
+{
+  "id": "/remote-phone/",
+  "name": "remote",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111413",
+  "theme_color": "#111413",
+  "icons": [
+    { "src": "icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "icon.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

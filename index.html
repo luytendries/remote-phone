@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>remote</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>remote</h1>
+    <p role="status" id="updated">No news received yet.</p>
+  </header>
+
+  <main>
+    <section id="pair" aria-labelledby="pair-title" hidden>
+      <h2 id="pair-title">Connect</h2>
+      <p id="pair-hint"></p>
+      <button type="button" id="subscribe" hidden>Allow notifications</button>
+      <button type="button" id="copy" hidden>Copy pairing code</button>
+    </section>
+
+    <section aria-labelledby="running-title">
+      <h2 id="running-title">Running</h2>
+      <ul id="running"></ul>
+      <p id="idle">Nothing is running.</p>
+    </section>
+
+    <section aria-labelledby="month-title" id="month" hidden>
+      <h2 id="month-title">This month</h2>
+      <p><data id="spent"></data> of <data id="budget"></data></p>
+      <meter id="budget-used" aria-labelledby="month-title" min="0" low="0.5" high="0.8" max="1" optimum="0"></meter>
+    </section>
+
+    <section aria-labelledby="recent-title" id="recent" hidden>
+      <h2 id="recent-title">Recent</h2>
+      <table>
+        <thead><tr><th scope="col">Job<th scope="col">Minutes<th scope="col">Cost</thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <template id="job">
+    <li>
+      <h3 data-field="project"></h3>
+      <p><data data-field="cost"></data> <span data-field="elapsed"></span></p>
+      <progress></progress>
+      <p data-field="stop"></p>
+      <p data-field="machine"></p>
+    </li>
+  </template>
+  <template id="past">
+    <tr><th scope="row"><span data-field="project"></span> <time></time><td data-field="minutes"><td data-field="cost">
+  </template>
+</body>
+</html>
