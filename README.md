@@ -6,6 +6,6 @@ Time and cost so far are counted on the phone.
 
 - `index.html`, `style.css`, `app.js`: the page; add `?demo` for sample data
 - `worker.js`: receives pushes, shows the notification, sets the icon's badge, keeps the app available offline
-- `state.js`: the latest news and the last 20 messages, stored on the device
+- `state.js`: the latest news and a week of messages, stored on the device
 
 Try it locally: `python3 -m http.server`, then open `http://localhost:8000/?demo`.
