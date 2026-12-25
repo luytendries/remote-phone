@@ -31,6 +31,11 @@
       <p id="idle">Nothing is running.</p>
     </section>
 
+    <section aria-labelledby="messages-title" id="messages" hidden>
+      <h2 id="messages-title">Messages</h2>
+      <ul id="said"></ul>
+    </section>
+
     <section aria-labelledby="month-title" id="month" hidden>
       <h2 id="month-title">This month</h2>
       <p><data id="spent"></data> of <data id="budget"></data></p>
@@ -54,6 +59,9 @@
       <p data-field="stop"></p>
       <p data-field="machine"></p>
     </li>
+  </template>
+  <template id="message">
+    <li><h3 data-field="title"></h3><p data-field="body"></p><time></time></li>
   </template>
   <template id="past">
     <tr><th scope="row"><span data-field="project"></span> <time></time><td data-field="minutes"><td data-field="cost">

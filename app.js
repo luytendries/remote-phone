@@ -1,4 +1,4 @@
-import { latest } from "./state.js";
+import { latest, messages } from "./state.js";
 
 const KEY = "BIOMZTOf_Jou4vNWU5rrt6C30QgzkrFhFHuxC7tqvlv-EQAZd6K34tvSiBlWgdOtSbE-cWN8FA-_IcMZ3yvxk6s";  // public half of the key `remote phone` signs its pushes with
 const $ = id => document.getElementById(id);
@@ -10,7 +10,7 @@ const fill = (node, fields) => {
 };
 const stamp = template => $(template).content.firstElementChild.cloneNode(true);
 
-let state, ticking;
+let state, said, ticking;
 
 /** What the phone can work out by itself between two pushes: time and cost so far. */
 function tick() {
@@ -35,6 +35,13 @@ function show() {
     fill(row, { project: job.project, machine: `${job.size}, ${job.kind}, ${job.region}, ${euro(job.eurH, 3)}/h` });
     return row;
   }));
+  $("messages").hidden = !said.length;
+  $("said").replaceChildren(...said.map(message => {
+    const row = stamp("message");
+    fill(row, { title: message.title, body: message.body });
+    row.querySelector("time").textContent = clock(message.at, day);
+    return row;
+  }));
   $("month").hidden = $("recent").hidden = false;
   $("spent").textContent = euro(state.spent);
   $("budget").textContent = euro(state.budget);
@@ -54,6 +61,7 @@ async function refresh() {
   clearInterval(ticking);
   if (document.hidden) return;
   state = demo ?? await latest();
+  said = demo?.messages ?? await messages();
   if (!state) return;
   show();
   if (state.jobs.length) ticking = setInterval(tick, 10_000);
@@ -88,6 +96,8 @@ const demo = new URLSearchParams(location.search).has("demo") ? {
   at: now - 1500, spent: 1.62, budget: 10,
   jobs: [{ project: "demo-cfd", size: "D16as_v6", kind: "on-demand", region: "swedencentral", start: now - 1500, stop: now + 4500, eurH: 0.697, est: 0.62 },
          { project: "demo-late", size: "D2als_v6", kind: "spot", region: "belgiumcentral", start: now - 4000, stop: now - 400, eurH: 0.024, est: null }],
+  messages: [{ title: "demo-backup failed", body: "Logs: journalctl --user -u demo-backup", at: now - 3000 },
+             { title: "demo-maps finished", body: "9 min, €0.004. This month €1.62 of €10.00", at: now - 90000 }],
   recent: [{ project: "demo-maps", start: now - 90000, minutes: 9.1, cost: 0.004, failed: false },
            { project: "demo-solver", start: now - 180000, minutes: 3.2, cost: 0.002, failed: true }],
 } : null;
