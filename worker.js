@@ -19,9 +19,11 @@ self.addEventListener("fetch", event => {
 self.addEventListener("push", event => event.waitUntil((async () => {
   const { title, body, state } = event.data.json();
   await self.registration.showNotification(title, { body, icon: "icon.png" });  // first: iOS revokes silent pushes
-  await remember({ title, body, at: state.at });
-  await keep(state);
-  await self.navigator.setAppBadge?.(state.jobs.length);  // VMs running, on the app's icon
+  await remember({ title, body, at: state?.at ?? Date.now() / 1000 });
+  if (state) {  // GitHub's word that the laptop is silent comes without
+    await keep(state);
+    await self.navigator.setAppBadge?.(state.jobs.length);  // VMs running, on the app's icon
+  }
   for (const page of await self.clients.matchAll({ includeUncontrolled: true })) page.postMessage("news");
 })()));
 
